@@ -1,0 +1,12 @@
+{
+  "name": "codesprouts-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Android app for CodeSprouts. Wraps the website in ../site with a native AdMob banner.",
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/cli": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor-community/admob": "^9.1.0"
+  }
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>CodeSprouts Admin</title>
+<style>
+:root{--bg:#f6f4fb;--card:#fff;--ink:#25213a;--mute:#6b6585;--pri:#6c4cf1;--good:#14804f;--bad:#c2331f;--line:#e4dff2;--soft:#efeaff}
+@media (prefers-color-scheme:dark){:root{--bg:#15122a;--card:#201c3a;--ink:#f2efff;--mute:#aaa3c9;--pri:#9b86ff;--good:#4fd19a;--bad:#ff8a78;--line:#352f58;--soft:#2a2450}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+h1,h2,h3{margin:0 0 10px}button{font:inherit;cursor:pointer}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:600}.btn.alt{background:var(--soft);color:var(--pri)}.btn.bad{background:var(--bad)}.btn:disabled{opacity:.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.kpi b{display:block;font-size:26px}.kpi span{color:var(--mute);font-size:13px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+input,select,textarea{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}.small{color:var(--mute);font-size:13px}
+.bar{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;min-width:80px}.bar i{display:block;height:100%;background:var(--pri)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.msg{padding:10px 14px;border-radius:8px;background:var(--soft);margin:10px 0}.msg.bad{color:var(--bad)}.msg.good{color:var(--good)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}.modal.on{display:flex}
+.modal .box{background:var(--card);border-radius:12px;max-width:560px;width:100%;max-height:85vh;overflow:auto;padding:18px}
+label.f{display:block;margin:10px 0 4px;font-weight:600}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;background:var(--soft);font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="row" style="justify-content:space-between"><h1>CodeSprouts Admin</h1><div class="row"><span class="small" id="who"></span><button class="btn alt" id="out" hidden>Sign out</button></div></div>
+
+<div id="login" class="card" hidden style="max-width:420px">
+ <h3>Sign in</h3>
+ <label class="f" for="ae">Email</label><input id="ae" type="email" style="width:100%">
+ <label class="f" for="ap">Password</label><input id="ap" type="password" style="width:100%">
+ <p><button class="btn" id="ago">Sign in</button></p>
+ <div class="msg bad" id="amsg" hidden></div>
+</div>
+
+<div id="noadmin" class="card" hidden>
+ <h3>This account is not an admin yet</h3>
+ <p>In the Firebase console go to Firestore Database, create a collection called <b>admins</b>, and add a document whose ID is exactly this:</p>
+ <p><b id="uid"></b></p>
+ <p class="small">The document can be empty. Then refresh this page.</p>
+</div>
+
+<div id="app" hidden>
+ <div class="tabs"><button class="btn" data-t="ov">Overview</button><button class="btn alt" data-t="ln">Learners</button><button class="btn alt" data-t="ct">Content</button><button class="btn alt" data-t="st">Settings and ads</button></div>
+ <div id="msg" class="msg" hidden></div>
+ <section id="s-ov"></section>
+ <section id="s-ln" hidden></section>
+ <section id="s-ct" hidden></section>
+ <section id="s-st" hidden></section>
+</div>
+</div>
+
+<div class="modal" id="modal"><div class="box" id="mbox"></div></div>
+
+<script src="site-config.js"></script>
+<script src="js/content.js"></script>
+<script src="js/firebase-cloud.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

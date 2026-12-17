@@ -1,0 +1,6 @@
+{
+  "appId": "com.codesprouts.app",
+  "appName": "CodeSprouts",
+  "webDir": "www",
+  "server": { "androidScheme": "https" }
+}

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CodeSprouts: Learn to Code (Ages 5-20)</title>
+<meta name="description" content="A gentle, self-paced coding course for kids and teens, with a calm mode for sensory-friendly learning. Robot missions, JavaScript lessons, quizzes and projects.">
+<meta name="theme-color" content="#6c4cf1">
+<!-- AdSense site verification (optional): put your publisher id below, e.g. ca-pub-1234567890123456 -->
+<meta name="google-adsense-account" content="">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+:root{--bg:#fff8ec;--card:#fff;--ink:#25213a;--mute:#6b6585;--pri:#6c4cf1;--onpri:#fff;--acc:#ff8a3d;--good:#14804f;--bad:#c2331f;--line:#e8dfcd;--soft:#efeaff}
+@media (prefers-color-scheme:dark){:root.auto{--bg:#17142a;--card:#231f3d;--ink:#f2efff;--mute:#aaa3c9;--pri:#9b86ff;--onpri:#17142a;--acc:#ffa05c;--good:#4fd19a;--bad:#ff8a78;--line:#352f58;--soft:#2c2650}}
+.th-soft{--bg:#f4f1ea;--card:#fbfaf6;--ink:#2d3a36;--mute:#5d6b66;--pri:#4f7d73;--onpri:#fff;--acc:#b58a4a;--good:#2f7a5a;--bad:#a4452f;--line:#dcd7ca;--soft:#e6efe9}
+.th-dark{--bg:#17142a;--card:#231f3d;--ink:#f2efff;--mute:#aaa3c9;--pri:#9b86ff;--onpri:#17142a;--acc:#ffa05c;--good:#4fd19a;--bad:#ff8a78;--line:#352f58;--soft:#2c2650}
+.th-hc{--bg:#000;--card:#000;--ink:#fff;--mute:#e6e6e6;--pri:#ffe600;--onpri:#000;--acc:#ffe600;--good:#7dff9b;--bad:#ff9a8a;--line:#fff;--soft:#1a1a1a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 ui-rounded,'Nunito',system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:76px}
+button{font:inherit;cursor:pointer}
+h1,h2,h3{margin:0 0 8px;line-height:1.25}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.small{font-size:.875rem;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body.calm *,body.calm *::before,body.calm *::after{animation:none!important;transition:none!important}
+body.noemo .em{display:none}
+header{background:var(--pri);color:var(--onpri);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px;gap:8px}
+.logo{font-weight:800;font-size:1.25rem}
+#xp{font-weight:700;font-size:.875rem;background:rgba(255,255,255,.2);padding:4px 12px;border-radius:20px}
+#cbtn{background:rgba(255,255,255,.2);color:inherit;border:0;border-radius:50%;width:38px;height:38px;font-size:1.1rem}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;z-index:5}
+nav button{flex:1;border:0;background:none;color:var(--mute);padding:10px 4px 12px;font-size:.75rem;font-weight:700}
+nav button b{display:block;font-size:1.4rem;font-weight:400}
+nav button.on{color:var(--pri);background:var(--soft)}
+.panel{display:none;padding-top:18px}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.btn{background:var(--pri);color:var(--onpri);border:0;border-radius:12px;padding:11px 18px;font-weight:700}
+.btn.alt{background:var(--soft);color:var(--pri)}.btn.big{padding:14px 22px;font-size:1.05rem}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.msg{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--soft);font-weight:600}
+.msg.ok{color:var(--good)}.msg.no{color:var(--bad)}
+.bar{margin:6px 0;height:10px;background:var(--soft);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--good)}
+input.s,select.s{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;margin:6px 0 12px}
+/* learn */
+.lesson{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:8px;color:var(--ink)}
+.lesson .n{width:36px;height:36px;border-radius:50%;background:var(--soft);color:var(--pri);display:grid;place-items:center;font-weight:800;flex:none}
+.lesson.done .n{background:var(--good);color:#fff}
+.lesson small{display:block;color:var(--mute)}
+h3.unit{margin:20px 0 8px;font-size:1.05rem}
+.cert{border:3px double var(--acc);border-radius:16px;padding:20px;text-align:center;background:var(--card);margin:12px 0}
+.board{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;max-width:300px;margin:12px 0}
+.cell{aspect-ratio:1;background:var(--soft);border-radius:10px;display:grid;place-items:center;font-size:clamp(22px,7vw,34px)}
+.tray{min-height:56px;display:flex;gap:6px;flex-wrap:wrap;padding:8px;border:2px dashed var(--line);border-radius:12px;margin:8px 0}
+.chip{border:0;background:var(--acc);color:#25213a;font-weight:700;border-radius:10px;padding:6px 10px;font-size:.875rem}
+.chip.rep{background:#7fd3ff}.chip.end{background:#cfc4ff}
+.cmds button{background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-weight:700}
+textarea.code{width:100%;min-height:170px;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;background:#1e1b33;color:#f2efff;border:0;border-radius:12px;padding:12px;resize:vertical;tab-size:2}
+pre.out{background:var(--soft);border-radius:12px;padding:10px 12px;margin:10px 0 0;min-height:44px;white-space:pre-wrap;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.task{border-left:4px solid var(--acc);padding-left:12px;margin:10px 0}
+.plan{background:var(--soft);border-radius:12px;padding:10px 14px;margin:10px 0}
+.plan ol{margin:4px 0 0;padding-left:20px}
+.pick{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;margin-bottom:8px;color:var(--ink)}
+.pick.sel{border-color:var(--pri);background:var(--soft)}.pick.bad{border-color:var(--bad)}
+.notice{background:var(--soft);border-radius:12px;padding:10px 14px;margin:0 0 12px}
+/* ads */
+.ad{margin:16px 0;text-align:center}.ad .small{display:block;margin-bottom:4px}
+/* overlays */
+.ov{position:fixed;inset:0;background:var(--bg);z-index:20;overflow:auto;display:none}.ov.on{display:block}
+.ov .wrap{padding-top:28px;padding-bottom:40px}
+.tabs2{display:flex;gap:8px;margin:12px 0}.tabs2 button{flex:1}
+.kid{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.log{border-top:1px solid var(--line);padding:8px 0;font-size:.875rem}
+#brk{position:fixed;right:12px;bottom:84px;z-index:6;display:none}
+body.calm #brk{display:block}
+</style>
+</head>
+<body class="auto">
+<header><div class="wrap"><div class="logo"><span class="em">🌱 </span>CodeSprouts</div><div class="row"><span id="xp"></span><button id="cbtn" aria-label="Comfort settings">⚙</button></div></div></header>
+
+<main class="wrap">
+<section class="panel on" id="p-learn"><div id="learnList"></div><div id="learnDetail" hidden></div></section>
+<section class="panel" id="p-fix">
+<h2>Fix-it library</h2>
+<p class="small">Stuck? Search for what is happening. Still stuck? Ask a grown-up.</p>
+<input class="s" id="fixq" placeholder="Search: error, nothing happens, loop..." aria-label="Search fixes">
+<div id="fixList"></div>
+</section>
+<section class="panel" id="p-grown"><h2>Grown-ups corner</h2><div id="grown"></div></section>
+</main>
+
+<nav id="tabs">
+<button data-t="learn" class="on"><b class="em">📚</b>Learn</button>
+<button data-t="fix"><b class="em">🛠</b>Fix-it</button>
+<button data-t="grown"><b class="em">👪</b>Grown-ups</button>
+</nav>
+<button class="btn alt" id="brk">Take a break</button>
+
+<!-- sign in -->
+<div class="ov" id="auth"><div class="wrap">
+<h1><span class="em">🌱 </span>CodeSprouts</h1>
+<p>Learn to code at your own pace. A grown-up makes the account and then adds a profile for each learner.</p>
+<div class="tabs2"><button class="btn" id="t-in">Sign in</button><button class="btn alt" id="t-up">Create account</button></div>
+<label for="em">Email</label><input class="s" id="em" type="email" autocomplete="email">
+<label for="pw">Password (6 or more characters)</label><input class="s" id="pw" type="password" autocomplete="current-password">
+<label id="agel" hidden class="row" style="margin-bottom:12px"><input type="checkbox" id="age18"> I am a parent or guardian, 18 or older.</label>
+<button class="btn big" id="authgo">Sign in</button>
+<p><button class="btn alt" id="forgot">Forgot password</button></p>
+<div class="msg" id="authmsg" hidden></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+<button class="btn alt" id="guest">Continue without an account</button>
+<p class="small">Without an account, progress is saved on this device only. <a href="privacy.html">Privacy</a></p>
+<div id="adAuth"></div>
+</div></div>
+
+<!-- learner profiles -->
+<div class="ov" id="kids"><div class="wrap">
+<h1>Who is learning today?</h1>
+<p class="small" id="kidsWho"></p>
+<div id="kidList"></div>
+<button class="btn big" id="addKid">Add a learner</button>
+<p><button class="btn alt" id="kOut">Sign out</button></p>
+</div></div>
+
+<!-- learner form -->
+<div class="ov" id="onb"><div class="wrap">
+<h1 id="onbTitle">Add a learner</h1>
+<label for="nm"><b>First name or nickname</b></label>
+<input class="s" id="nm" maxlength="20" placeholder="A nickname is fine">
+<p class="small">Please don't use a full name, school or address.</p>
+<div id="bands"></div>
+<label class="row notice"><input type="checkbox" id="calmChk"> <span><b>Calm mode.</b> Quiet colours, no points, no sound, plain wording, a "what happens next" plan on every step and a break button. Made for autistic and sensory-sensitive learners, and anyone who likes it calm.</span></label>
+<div class="row"><button class="btn big" id="go" disabled>Save and start</button><button class="btn alt" id="onbCancel">Cancel</button></div>
+</div></div>
+
+<!-- comfort settings -->
+<div class="ov" id="comfort"><div class="wrap">
+<h1>Comfort settings</h1>
+<p class="small">These are saved for this learner. Change them any time.</p>
+<label for="cTheme"><b>Colours</b></label>
+<select class="s" id="cTheme"><option value="auto">Bright (default)</option><option value="soft">Soft and quiet</option><option value="dark">Dark</option><option value="hc">High contrast</option></select>
+<label for="cSize"><b>Text size</b></label>
+<select class="s" id="cSize"><option value="1">Normal</option><option value="1.2">Large</option><option value="1.4">Extra large</option></select>
+<label class="row"><input type="checkbox" id="cXp"> Show points and levels</label>
+<label class="row" style="margin-top:8px"><input type="checkbox" id="cEmo"> Show little pictures (emoji)</label>
+<label class="row" style="margin:8px 0 16px"><input type="checkbox" id="cInst"> Robot missions: show the result straight away (no step by step animation)</label>
+<label class="row" style="margin:0 0 16px"><input type="checkbox" id="cCalm"> Calm mode</label>
+<button class="btn big" id="cDone">Done</button>
+</div></div>
+
+<!-- grown-up gate -->
+<div class="ov" id="gate"><div class="wrap">
+<h1>Grown-ups only</h1>
+<p>To open this area, answer this question.</p>
+<p><b id="gq"></b></p>
+<input class="s" id="ga" inputmode="numeric" aria-label="Answer">
+<div class="row"><button class="btn big" id="gok">Open</button><button class="btn alt" id="gno">Back</button></div>
+<div class="msg no" id="gmsg" hidden>That is not right. Try again.</div>
+</div></div>
+
+<!-- break -->
+<div class="ov" id="brkov"><div class="wrap">
+<h1>Break time</h1>
+<p>You can stop any time. Your work is saved.</p>
+<p>Press Continue when you are ready. There is no timer.</p>
+<button class="btn big" id="brkok">Continue</button>
+</div></div>
+
+<script src="site-config.js"></script>
+<script src="js/content.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/firebase-cloud.js"></script>
+<script src="js/ads.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
